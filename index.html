@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Marketing Uniqueness Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '🏟️🎾🏀⚽🏈';
+            position: absolute;
+            top: 50%;
+            left: -100px;
+            transform: translateY(-50%);
+            font-size: 60px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .header::after {
+            content: '📊💰🎯📺🏆';
+            position: absolute;
+            top: 50%;
+            right: -100px;
+            transform: translateY(-50%);
+            font-size: 60px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(20px); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .activity-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px;
+            background: #f8f9fa;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.product {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .nav-btn.marketplace {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white;
+        }
+
+        .nav-btn.finance {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .nav-btn.promotions {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .nav-btn.game {
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .content-section {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .concept-card.marketplace {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .concept-card.finance {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .concept-card.promotions {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .concept-title {
+            font-size: 2em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .fill-blank {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .example-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #4ecdc4;
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-container {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .scenario-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-3px);
+            border-color: #667eea;
+        }
+
+        .scenario-card.selected-product {
+            border-color: #4ecdc4;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .scenario-card.selected-marketplace {
+            border-color: #fa709a;
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white;
+        }
+
+        .scenario-card.selected-finance {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .scenario-card.selected-promotions {
+            border-color: #f093fb;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .score {
+            font-size: 2em;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+        }
+
+        .instructions {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4ecdc4;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 1.5em;
+            color: #667eea;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .category-legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 15px;
+        }
+
+        .legend-item {
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .legend-product {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+
+        .legend-marketplace {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .legend-finance {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .legend-promotions {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏆 Sport Marketing Uniqueness Challenge 🏆</h1>
+            <p class="subtitle">Master the Four Unique Facets of Sports Marketing</p>
+        </div>
+
+        <div class="activity-nav">
+            <button class="nav-btn product" onclick="showSection('product')">🏟️ Product</button>
+            <button class="nav-btn marketplace" onclick="showSection('marketplace')">🌍 Marketplace</button>
+            <button class="nav-btn finance" onclick="showSection('finance')">💰 Finance</button>
+            <button class="nav-btn promotions" onclick="showSection('promotions')">📺 Promotions</button>
+            <button class="nav-btn game" onclick="showSection('game')">🎮 Challenge Game</button>
+        </div>
+
+        <div id="product" class="content-section active">
+            <div class="concept-card">
+                <h2 class="concept-title">🏟️ Sport Product Uniqueness</h2>
+                <p style="text-align: center; font-size: 1.2em; line-height: 1.8;">
+                    • Sports are <span class="fill-blank">unpredictable</span><br>
+                    • Sport Marketers cannot control the <span class="fill-blank">outcome of a game/match</span><br>
+                    • Sports are <span class="fill-blank">intangible, experiential, & subjective</span><br>
+                    • Consumption & production of sports occur <span class="fill-blank">simultaneously</span>
+                </p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.9); padding: 30px; border-radius: 15px; margin: 20px 0; line-height: 1.6;">
+                <h3 style="color: #4ecdc4; margin-bottom: 20px;">🔍 Deep Dive: Why Sports Products Are Different</h3>
+                <p><strong>Think about this:</strong> When you buy a McDonald's Big Mac, you know exactly what you're getting every single time. When Apple releases the iPhone 15, they can guarantee it will have specific features and performance. But when you buy a ticket to see your favorite team play...</p>
+                
+                <p><strong>You have no idea what you're actually purchasing!</strong> Will it be a thrilling overtime victory? A blowout loss? A boring defensive struggle? The "product" is completely different every time, even though you paid the same price.</p>
+
+                <p>This creates unique marketing challenges that no other industry faces. Sports marketers must sell the <em>experience</em> and <em>potential</em>, not guaranteed outcomes. They're selling hope, excitement, community, and memories - not a standardized product.</p>
+
+                <p><strong>Real-world impact:</strong> This is why sports marketing focuses so heavily on emotion, tradition, player personalities, and fan experiences rather than product specifications like other industries.</p>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-card">
+                    <h3>🎲 Unpredictability Creates Value</h3>
+                    <p><strong>Traditional Product:</strong> You buy a Starbucks latte - it tastes the same every time.<br><br>
+                    <strong>Sports Product:</strong> You buy a Lakers ticket - could be Kobe's farewell game (priceless memory) or a blowout loss to the worst team in the league. The uncertainty IS the product!</p>
+                </div>
+                <div class="example-card">
+                    <h3>🎭 No Control = No Guarantees</h3>
+                    <p><strong>Marketing Challenge:</strong> Coca-Cola can promise their soda will taste great. McDonald's can promise fast service. What can the Yankees promise? Only that the game will be played!<br><br>
+                    <strong>Solution:</strong> Sports marketers sell the atmosphere, the experience, the community, and the possibility of witnessing greatness.</p>
+                </div>
+                <div class="example-card">
+                    <h3>✨ You Can't Touch a Home Run</h3>
+                    <p><strong>Intangible:</strong> You leave the stadium with no physical product - just memories and emotions.<br><br>
+                    <strong>Experiential:</strong> The value comes from living through the experience, not owning something.<br><br>
+                    <strong>Subjective:</strong> Two fans at the same game can have completely different experiences based on their team loyalty, who they're with, and personal preferences.</p>
+                </div>
+                <div class="example-card">
+                    <h3>⏰ Live = No Do-Overs</h3>
+                    <p><strong>Manufacturing:</strong> Cars are built in factories, stored, then sold later.<br><br>
+                    <strong>Sports:</strong> The "product" is created and consumed at the exact same moment. Miss the game-winning shot? You can't recreate that exact moment. This immediacy creates urgency and FOMO (fear of missing out) that drives demand.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="marketplace" class="content-section">
+            <div class="concept-card marketplace">
+                <h2 class="concept-title">🌍 Sport Marketplace Uniqueness</h2>
+                <p style="text-align: center; font-size: 1.2em; line-height: 1.8;">
+                    • Organizations simultaneously <span class="fill-blank">compete and cooperate</span><br>
+                    • Demand <span class="fill-blank">fluctuates widely</span><br>
+                    • The industry has almost <span class="fill-blank">universal appeal and pervades our life</span><br>
+                    • "Consumers" have strong <span class="fill-blank">identification and salience to sports</span>
+                </p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.9); padding: 30px; border-radius: 15px; margin: 20px 0; line-height: 1.6;">
+                <h3 style="color: #fa709a; margin-bottom: 20px;">🔍 Deep Dive: The Sports Marketplace Paradox</h3>
+                
+                <p><strong>The Ultimate Business Paradox:</strong> Imagine if Apple and Samsung competed fiercely to sell phones, but then worked together to negotiate better deals with phone carriers, shared revenue equally, and made sure each other stayed in business. Sounds crazy, right? But that's exactly how sports works!</p>
+
+                <p><strong>Why This Happens:</strong> Sports leagues need competitive balance to maintain fan interest. If the Lakers won every single game, fans would stop watching. The "product" (entertainment value) is better when teams are evenly matched. So competitors actually need each other to succeed.</p>
+
+                <p><strong>Think About Scale:</strong> What other industry regularly brings together 50,000+ people in one location? Concerts? Maybe once per artist per city. Movies? Hundreds of people max. Political rallies? Occasionally. Sports? Multiple times per week, in dozens of cities, with millions watching at home.</p>
+
+                <p><strong>Emotional Investment:</strong> People don't say "I love McDonald's" and get upset when someone criticizes the restaurant. But sports fans will defend their team passionately, even when the team is terrible! This emotional connection creates incredibly loyal customers that most businesses can only dream of.</p>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>🤝 Frenemies in Business</h3>
+                    <p><strong>Sunday:</strong> Cowboys vs Giants - bitter rivals fighting for victory<br><br>
+                    <strong>Monday:</strong> Cowboys and Giants executives work together on NFL revenue sharing, playoff formats, and TV negotiations<br><br>
+                    <strong>Why:</strong> Both teams make more money when the league is successful as a whole. A weak Giants team hurts Cowboys ticket sales too!</p>
+                </div>
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>📈 Extreme Demand Swings</h3>
+                    <p><strong>Regular Season Ticket:</strong> $50 - plenty available<br>
+                    <strong>Playoff Ticket:</strong> $500 - same seat, limited supply<br>
+                    <strong>Championship Game:</strong> $5,000 - same seat, historic demand<br><br>
+                    <strong>Compare to:</strong> A Big Mac costs the same whether it's Monday or Super Bowl Sunday. Sports demand changes dramatically based on context.</p>
+                </div>
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>🌎 Universal Language</h3>
+                    <p><strong>The Evidence:</strong> The FIFA World Cup reaches 3.5 billion viewers across every continent, culture, and economic level. The Olympics unite countries that disagree on everything else.<br><br>
+                    <strong>Business Impact:</strong> Sports provide a common language for marketing across diverse demographics that would be impossible to reach otherwise.</p>
+                </div>
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>❤️ Identity Fusion</h3>
+                    <p><strong>Other Products:</strong> "I bought a Toyota." (Transaction)<br>
+                    <strong>Sports:</strong> "I AM a Lakers fan." (Identity)<br><br>
+                    <strong>Behavioral Result:</strong> Fans will support their team through decades of losing seasons, buy merchandise they don't need, and pass their loyalty to their children. This emotional bond creates lifetime customers.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="finance" class="content-section">
+            <div class="concept-card finance">
+                <h2 class="concept-title">💰 Sport Finance Uniqueness</h2>
+                <p style="text-align: center; font-size: 1.2em; line-height: 1.8;">
+                    • The <span class="fill-blank">price</span> of the sport product (ticket price) is <span class="fill-blank">small</span> compared to total cost paid by the consumer<br>
+                    • Indirect revenues are usually <span class="fill-blank">greater</span> than direct operating revenues<br>
+                    • Fixed and operating costs cannot usually be directly allocated to individual ticket prices
+                </p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.9); padding: 30px; border-radius: 15px; margin: 20px 0; line-height: 1.6;">
+                <h3 style="color: #667eea; margin-bottom: 20px;">🔍 Deep Dive: The Hidden Economics of Sports</h3>
+                
+                <p><strong>The Iceberg Effect:</strong> When you see a ticket price of $50, that's just the tip of the financial iceberg. The real money flows from sources most fans never think about. This creates a unique business model where the "customers" (fans) often generate more revenue indirectly than they do through direct purchases.</p>
+
+                <p><strong>Why Pricing is So Complex:</strong> How much does it cost to produce one seat at a baseball game? You can't really calculate it! The stadium costs $500 million, player salaries are $200 million per year, and you have 81 home games with 40,000 seats each. Do you divide evenly? What about luxury boxes vs. nosebleeds? What about the fact that a Yankees-Red Sox game generates more excitement (and costs) than Yankees-Orioles?</p>
+
+                <p><strong>The Real Revenue Drivers:</strong> Many teams make more money from a single corporate sponsor than they do from ALL ticket sales combined. TV contracts can be worth more than a decade of gate revenue. This completely flips traditional business models where the customer directly pays for the product.</p>
+
+                <p><strong>Your Economic Role as a Fan:</strong> Even if you never buy a ticket, you're still generating revenue. By watching on TV, engaging on social media, and creating "buzz," you're part of the product that gets sold to advertisers and sponsors.</p>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-card" style="border-left-color: #667eea;">
+                    <h3>🎫 The Ticket is Just the Beginning</h3>
+                    <p><strong>Breakdown of a Family's "Day at the Ballpark":</strong><br>
+                    • Tickets (4): $200<br>
+                    • Parking: $40<br>
+                    • Concessions: $120<br>
+                    • Souvenirs: $80<br>
+                    • Total: $440<br><br>
+                    <strong>Reality Check:</strong> The team only gets part of that $200 ticket revenue, but the experience drives $240 in additional spending!</p>
+                </div>
+                <div class="example-card" style="border-left-color: #667eea;">
+                    <h3>📺 The Invisible Money Machine</h3>
+                    <p><strong>Example:</strong> Manchester City receives $50M+ annually just from their Etihad Airways sponsorship deal - more than they make from selling 55,000 season tickets!<br><br>
+                    <strong>TV Rights:</strong> The English Premier League's TV deal is worth $5 billion over 3 years. That's more than every team's ticket sales combined.<br><br>
+                    <strong>Your Role:</strong> Every time you watch, you're part of the "product" being sold to these sponsors.</p>
+                </div>
+                <div class="example-card" style="border-left-color: #667eea;">
+                    <h3>💼 Revenue Streams Everywhere</h3>
+                    <p><strong>Direct Revenue:</strong> Tickets, concessions, merchandise sold at games<br><br>
+                    <strong>Indirect Revenue:</strong> TV contracts, sponsorships, naming rights, licensing deals, digital content, fantasy sports partnerships, cryptocurrency deals, NFTs<br><br>
+                    <strong>The Shift:</strong> Modern teams are becoming media and entertainment companies that happen to play sports, not just sports teams.</p>
+                </div>
+                <div class="example-card" style="border-left-color: #667eea;">
+                    <h3>📊 Pricing Strategy Chaos</h3>
+                    <p><strong>Same Seat, Different Prices:</strong><br>
+                    • Lakers vs Warriors: $400<br>
+                    • Lakers vs Pistons: $150<br>
+                    • Lakers playoff game: $800<br>
+                    • Lakers championship clincher: $2,000<br><br>
+                    <strong>Why?</strong> Sports pricing is almost entirely based on demand and emotion, not production costs. The "same product" has wildly different perceived value.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="promotions" class="content-section">
+            <div class="concept-card promotions">
+                <h2 class="concept-title">📺 Sport Promotions Uniqueness</h2>
+                <p style="text-align: center; font-size: 1.2em; line-height: 1.8;">
+                    • Media emphasize sport figures as <span class="fill-blank">celebrities</span> (free promotions!)<br>
+                    • The media attention can be a <span class="fill-blank">double-edged sword</span> when trying to maintain brand image
+                </p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.9); padding: 30px; border-radius: 15px; margin: 20px 0; line-height: 1.6;">
+                <h3 style="color: #f093fb; margin-bottom: 20px;">🔍 Deep Dive: The Media Spotlight Phenomenon</h3>
+                
+                <p><strong>The Free Marketing Goldmine:</strong> Most businesses spend millions trying to get media attention. Sports organizations get it automatically! ESPN dedicates 24 hours a day to covering sports. Local news always has a sports segment. Social media constantly buzzes about games and players.</p>
+
+                <p><strong>Celebrity Status Without Trying:</strong> A 22-year-old rookie basketball player immediately has more media coverage than most Fortune 500 CEOs. Their every move becomes news. Their opinions matter to millions of people. This celebrity status creates massive promotional value that money can't buy.</p>
+
+                <p><strong>The Double-Edged Reality:</strong> This constant attention is both a blessing and a curse. When LeBron James hits a game-winner, it's worth millions in positive publicity. When a player gets arrested, the negative coverage can destroy brand value overnight. Most businesses can control their messaging - sports organizations live at the mercy of what their athletes do on and off the field.</p>
+
+                <p><strong>Earned vs. Paid Media:</strong> Traditional businesses pay for advertising. Sports organizations earn media coverage just by existing. But this "free" coverage comes with zero control over the narrative. You can't edit what ESPN says about your team!</p>
+
+                <p><strong>The Social Media Amplifier:</strong> Every highlight becomes viral content. Every controversial statement becomes a trending topic. Athletes' personal brands can overshadow team brands, creating unique promotional challenges that other industries never face.</p>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-card" style="border-left-color: #f093fb;">
+                    <h3>🌟 Automatic Celebrity Machine</h3>
+                    <p><strong>Compare the Coverage:</strong><br>
+                    • Apple CEO Tim Cook: Occasional tech interviews<br>
+                    • Patrick Mahomes: Daily coverage on 10+ TV shows, social media trends, merchandise sales<br><br>
+                    <strong>Value:</strong> The Kansas City Chiefs get millions in free advertising just because their quarterback exists. Most companies pay enormous amounts for that level of exposure.</p>
+                </div>
+                <div class="example-card" style="border-left-color: #f093fb;">
+                    <h3>📰 Media Attention = Free Advertising</h3>
+                    <p><strong>Daily Sports Coverage:</strong><br>
+                    • ESPN: 24 hours of sports content<br>
+                    • Local news: 10 minutes nightly<br>
+                    • Sports radio: All day discussions<br>
+                    • Social media: Constant highlights and debates<br><br>
+                    <strong>Cost to Purchase Equivalent Advertising:</strong> Impossible - you literally cannot buy this much consistent coverage!</p>
+                </div>
+                <div class="example-card" style="border-left-color: #f093fb;">
+                    <h3>⚖️ The Dark Side of Fame</h3>
+                    <p><strong>Positive Example:</strong> Michael Jordan's "The Last Dance" documentary boosts Bulls merchandise sales 30 years later<br><br>
+                    <strong>Negative Example:</strong> One player's off-field issues dominates headlines, hurts team's family-friendly brand image, causes sponsor concerns<br><br>
+                    <strong>No Control:</strong> Teams can't prevent negative stories like other businesses can control their advertising messages.</p>
+                </div>
+                <div class="example-card" style="border-left-color: #f093fb;">
+                    <h3>🔍 Every Move is News</h3>
+                    <p><strong>What Gets Covered:</strong><br>
+                    • What athletes eat for breakfast<br>
+                    • Their workout routines<br>
+                    • Their social media posts<br>
+                    • Their personal relationships<br>
+                    • Their political opinions<br><br>
+                    <strong>Business Impact:</strong> This creates promotional opportunities but also massive risk management challenges that most industries never face.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="game" class="content-section">
+            <div class="game-container">
+                <div class="instructions">
+                    <h3>🎮 How to Play "Categorize the Sports Uniqueness!"</h3>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Read each scenario carefully</li>
+                        <li>Click to categorize each scenario into one of the four uniqueness categories</li>
+                        <li>Click multiple times to cycle through categories</li>
+                        <li>Try to get all 16 scenarios correct!</li>
+                    </ul>
+                </div>
+
+                <div class="category-legend">
+                    <div class="legend-item legend-product">🏟️ Product</div>
+                    <div class="legend-item legend-marketplace">🌍 Marketplace</div>
+                    <div class="legend-item legend-finance">💰 Finance</div>
+                    <div class="legend-item legend-promotions">📺 Promotions</div>
+                </div>
+
+                <div class="timer" id="timer">Time: 0:00</div>
+                
+                <div id="scenarios-container">
+                    <!-- Scenarios will be generated here -->
+                </div>
+
+                <div style="text-align: center; margin: 30px 0;">
+                    <button class="btn btn-primary" onclick="startGame()">🚀 Start New Game</button>
+                    <button class="btn btn-success" onclick="checkAnswers()">✅ Check My Answers</button>
+                    <button class="btn" onclick="resetGame()" style="background: #95a5a6; color: white;">🔄 Reset</button>
+                </div>
+
+                <div class="results" id="results">
+                    <div class="score" id="score">Score: 0/16</div>
+                    <div id="feedback"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let gameStarted = false;
+        let startTime;
+        let timerInterval;
+        let playerAnswers = {};
+
+        const scenarios = [
+            // Product Uniqueness
+            { id: 1, text: "🎲 A basketball fan buys tickets not knowing if their team will win or lose", correct: "product", explanation: "This exemplifies the unpredictability of sports - a key product uniqueness" },
+            { id: 2, text: "⏰ Fans experience the Super Bowl as it's happening - they can't pause or rewind like Netflix", correct: "product", explanation: "Sports are consumed simultaneously as they're produced - a unique product characteristic" },
+            { id: 3, text: "🎭 The Lakers marketing team can't promise a championship, only the experience", correct: "product", explanation: "Marketers cannot control the outcome of games - a core product uniqueness" },
+            { id: 4, text: "✨ After the World Cup final, fans leave with memories and emotions, not a physical product", correct: "product", explanation: "Sports are intangible and experiential - you can't take home 'the game'" },
+            
+            // Marketplace Uniqueness
+            { id: 5, text: "🤝 NBA teams compete in games but cooperate on national TV broadcast negotiations", correct: "marketplace", explanation: "Sports organizations simultaneously compete and cooperate - unique to sports marketplace" },
+            { id: 6, text: "📈 Regular season MLB tickets cost $25, but World Series tickets cost $500 for the same seat", correct: "marketplace", explanation: "Demand fluctuates widely in sports - same product, different demand based on importance" },
+            { id: 7, text: "🌎 The FIFA World Cup brings together viewers from every continent and culture", correct: "marketplace", explanation: "Sports have universal appeal and pervade life across all demographics" },
+            { id: 8, text: "❤️ Manchester United fans say 'WE won!' even though they weren't playing", correct: "marketplace", explanation: "Consumers have strong identification with sports teams - unique emotional connection" },
+            
+            // Finance Uniqueness
+            { id: 9, text: "🎫 A family pays $40 for tickets but spends $120 total at the ballpark", correct: "finance", explanation: "The ticket price is small compared to total consumer spending - finance uniqueness" },
+            { id: 10, text: "📺 Real Madrid earns more from Emirates sponsorship than from season ticket sales", correct: "finance", explanation: "Indirect revenues (sponsorship) often exceed direct revenues (tickets) - finance uniqueness" },
+            { id: 11, text: "💼 The New York Yankees charge different prices for the same seat based on opponent quality", correct: "finance", explanation: "Demand-based pricing is common in sports due to fluctuating demand - finance characteristic" },
+            { id: 12, text: "📊 It's impossible to calculate exactly how much it costs to produce one baseball game ticket", correct: "finance", explanation: "Fixed costs cannot be directly allocated to individual tickets - unique finance challenge" },
+            
+            // Promotions Uniqueness
+            { id: 13, text: "🌟 Tom Brady gets more free media coverage than most Fortune 500 CEOs", correct: "promotions", explanation: "Athletes receive celebrity treatment and free media coverage - promotions uniqueness" },
+            { id: 14, text: "📰 ESPN dedicates 3 hours daily to covering sports, giving teams free publicity", correct: "promotions", explanation: "Sports receive extensive earned media coverage - free promotional value" },
+            { id: 15, text: "⚖️ A star player's arrest becomes headline news, potentially damaging the team's brand", correct: "promotions", explanation: "Media attention is a double-edged sword - can hurt brand image - promotions challenge" },
+            { id: 16, text: "🔍 Every social media post by an athlete becomes potential news for sports media", correct: "promotions", explanation: "Athletes face constant media scrutiny - both opportunity and risk for promotions" }
+        ];
+
+        function showSection(section) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            
+            if (section === 'game' && !gameStarted) {
+                generateScenarios();
+            }
+        }
+
+        function generateScenarios() {
+            const container = document.getElementById('scenarios-container');
+            const shuffled = [...scenarios].sort(() => Math.random() - 0.5);
+            
+            container.innerHTML = '';
+            shuffled.forEach(scenario => {
+                const card = document.createElement('div');
+                card.className = 'scenario-card';
+                card.innerHTML = `
+                    <h4>Scenario ${scenario.id}</h4>
+                    <p>${scenario.text}</p>
+                    <small>Click to cycle through: 🏟️ Product → 🌍 Marketplace → 💰 Finance → 📺 Promotions</small>
+                `;
+                card.onclick = () => selectAnswer(scenario.id, card);
+                container.appendChild(card);
+            });
+        }
+
+        function selectAnswer(scenarioId, card) {
+            if (!gameStarted) return;
+            
+            const categories = ['product', 'marketplace', 'finance', 'promotions'];
+            let currentIndex = -1;
+            
+            // Find current selection
+            categories.forEach((cat, index) => {
+                if (card.classList.contains(`selected-${cat}`)) {
+                    currentIndex = index;
+                    card.classList.remove(`selected-${cat}`);
+                }
+            });
+            
+            // Move to next category or start over
+            const nextIndex = (currentIndex + 1) % categories.length;
+            const nextCategory = categories[nextIndex];
+            
+            card.classList.add(`selected-${nextCategory}`);
+            playerAnswers[scenarioId] = nextCategory;
+        }
+
+        function startGame() {
+            gameStarted = true;
+            playerAnswers = {};
+            startTime = Date.now();
+            document.getElementById('results').classList.remove('show');
+            
+            // Reset all cards
+            document.querySelectorAll('.scenario-card').forEach(card => {
+                card.className = 'scenario-card';
+            });
+            
+            // Start timer
+            timerInterval = setInterval(updateTimer, 1000);
+            generateScenarios();
+        }
+
+        function updateTimer() {
+            if (!gameStarted) return;
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('timer').textContent = `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function checkAnswers() {
+            if (!gameStarted) {
+                alert('Please start a game first!');
+                return;
+            }
+            
+            clearInterval(timerInterval);
+            gameStarted = false;
+            
+            let correct = 0;
+            let feedback = '<h3>📊 Detailed Results:</h3>';
+            
+            scenarios.forEach(scenario => {
+                const userAnswer = playerAnswers[scenario.id];
+                const isCorrect = userAnswer === scenario.correct;
+                if (isCorrect) correct++;
+                
+                const categoryNames = {
+                    'product': '🏟️ Product',
+                    'marketplace': '🌍 Marketplace', 
+                    'finance': '💰 Finance',
+                    'promotions': '📺 Promotions'
+                };
+                
+                feedback += `
+                    <div style="margin: 15px 0; padding: 15px; border-radius: 10px; ${isCorrect ? 'background: #d4edda; border-left: 4px solid #28a745;' : 'background: #f8d7da; border-left: 4px solid #dc3545;'}">
+                        <strong>Scenario ${scenario.id}:</strong> ${isCorrect ? '✅' : '❌'}<br>
+                        ${scenario.text}<br>
+                        <em>Your answer: ${userAnswer ? categoryNames[userAnswer] : 'No answer'} | Correct: ${categoryNames[scenario.correct]}</em><br>
+                        <small>${scenario.explanation}</small>
+                    </div>
+                `;
+            });
+            
+            const percentage = Math.round((correct / scenarios.length) * 100);
+            let grade = '';
+            if (percentage >= 90) grade = '🏆 Sport Marketing Expert!';
+            else if (percentage >= 80) grade = '🥈 Great Understanding!';
+            else if (percentage >= 70) grade = '🥉 Good Knowledge!';
+            else grade = '📚 Keep Studying the Uniqueness!';
+            
+            document.getElementById('score').innerHTML = `Score: ${correct}/${scenarios.length} (${percentage}%) ${grade}`;
+            document.getElementById('feedback').innerHTML = feedback;
+            document.getElementById('results').classList.add('show');
+        }
+
+        function resetGame() {
+            gameStarted = false;
+            playerAnswers = {};
+            clearInterval(timerInterval);
+            document.getElementById('timer').textContent = 'Time: 0:00';
+            document.getElementById('results').classList.remove('show');
+            document.querySelectorAll('.scenario-card').forEach(card => {
+                card.className = 'scenario-card';
+            });
+        }
+
+        // Initialize
+        showSection('product');
+    </script>
+</body>
+</html>
